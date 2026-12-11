@@ -1,4 +1,4 @@
-export type ScreenId = 'welcome' | 'signin' | 'discover' | 'profile';
+export type ScreenId =| 'welcome'| 'signin'| 'discover'| 'profile'| 'build-request'| 'sessions'| 'history';
 
 export type StudyIntent = 'Learn together' | 'Get help' | 'Offer help';
 
@@ -55,4 +55,37 @@ export interface FilterState {
   location: 'all' | 'campus' | 'online';
   sharedAvailabilityOnly: boolean;
   sortBy: 'best' | 'earliest' | 'courses';
+}
+
+export interface StudySessionItem {
+  id: string;
+  partnerId: string;
+  status: 'incoming' | 'sent' | 'upcoming' | 'completed';
+  courseCode: string;
+  courseName: string;
+  topic: string;
+  title: string;
+  agenda: string;
+  dateShort: string;
+  dateFull: string;
+  dayBigNum?: string;
+  dayHeader?: string;
+  timeRange: string;
+  durationMinutes: number;
+  locationType: 'campus' | 'online';
+  locationDetail: string;
+  timeAgo?: string;
+  monthTag?: string;
+}
+
+export interface ProposalPrefill {
+  courseCode?: string;
+  topic?: string;
+  title?: string;
+  agenda?: string;
+  dateShort?: string;
+  startTime?: string;
+  endTime?: string;
+  locationType?: 'campus' | 'online';
+  locationDetail?: string;
 }

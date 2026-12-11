@@ -6,10 +6,9 @@ interface NavbarProps {
   screen: ScreenId;
   userName: string;
   onNavigate: (screen: ScreenId) => void;
-  onInfoNotice: (message: string) => void;
 }
 
-export function Navbar({ screen, userName, onNavigate, onInfoNotice }: NavbarProps) {
+export function Navbar({ screen, userName, onNavigate }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -54,7 +53,9 @@ export function Navbar({ screen, userName, onNavigate, onInfoNotice }: NavbarPro
               type="button"
               onClick={() => onNavigate('discover')}
               className={`h-full flex items-center text-[14px] whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
-                screen === 'discover' || screen === 'profile'
+                screen === 'discover' ||
+                screen === 'profile' ||
+                screen === 'build-request'
                   ? 'border-[#1D5639] text-[#1D5639] font-semibold'
                   : 'border-transparent text-[#5E6860] hover:text-[#1F2922] font-medium'
               }`}
@@ -63,19 +64,23 @@ export function Navbar({ screen, userName, onNavigate, onInfoNotice }: NavbarPro
             </button>
             <button
               type="button"
-              onClick={() =>
-                onInfoNotice('Sessions screen is outside this 4-screen frontend preview.')
-              }
-              className="h-full flex items-center text-[14px] font-medium text-[#5E6860] hover:text-[#1F2922] border-b-2 border-transparent whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              onClick={() => onNavigate('sessions')}
+              className={`h-full flex items-center text-[14px] whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
+                screen === 'sessions'
+                  ? 'border-[#1D5639] text-[#1D5639] font-semibold'
+                  : 'border-transparent text-[#5E6860] hover:text-[#1F2922] font-medium'
+              }`}
             >
               Sessions
             </button>
             <button
               type="button"
-              onClick={() =>
-                onInfoNotice('History screen is outside this 4-screen frontend preview.')
-              }
-              className="h-full flex items-center text-[14px] font-medium text-[#5E6860] hover:text-[#1F2922] border-b-2 border-transparent whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              onClick={() => onNavigate('history')}
+              className={`h-full flex items-center text-[14px] whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
+                screen === 'history'
+                  ? 'border-[#1D5639] text-[#1D5639] font-semibold'
+                  : 'border-transparent text-[#5E6860] hover:text-[#1F2922] font-medium'
+              }`}
             >
               History
             </button>
@@ -135,11 +140,22 @@ export function Navbar({ screen, userName, onNavigate, onInfoNotice }: NavbarPro
                     role="menuitem"
                     onClick={() => {
                       setMenuOpen(false);
-                      onNavigate('profile');
+                      onNavigate('sessions');
                     }}
                     className="w-full text-left px-4 py-2 text-[13px] text-[#1F2922] hover:bg-[#FAF9F5] transition-colors cursor-pointer"
                   >
-                    Student profile (Maya Chen)
+                    Sessions &amp; requests
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onNavigate('history');
+                    }}
+                    className="w-full text-left px-4 py-2 text-[13px] text-[#1F2922] hover:bg-[#FAF9F5] transition-colors cursor-pointer"
+                  >
+                    Study history
                   </button>
 
                   <div className="my-1 border-t border-[#ECEEE7]" />
